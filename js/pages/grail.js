@@ -151,7 +151,7 @@ const HTML = `
   <h1>The Grail</h1>
   <p class="lead">Put the Grail in your castle and raise it level by level. ${MAX_GRAIL} points at the top level.</p>
 </header>
-<p class="story">Only a worthy knight can lift the Grail from the throne room floor.<br>Level by level, the sacred cup climbs toward the sky.</p>
+<p class="story">Only a worthy knight can lift the Grail from the throne room floor.<br>Level by level, the sacred orange can climbs toward the sky.</p>
 
 <section class="section">
   <h2>Raising the Grail</h2>
@@ -234,7 +234,7 @@ function text(x, y, str, cls) {
   return t;
 }
 
-/** Claw: a horizontal arm from the robot's mast to two jaws around the Grail cup. */
+/** Claw: a horizontal arm from the robot's mast to two jaws around the Grail can. */
 function buildClaw() {
   const arm = el('rect', { class: 'arm', x: 0, y: -3, width: 10, height: 6, rx: 3 });
   const carriage = el('rect', { class: 'jaw', x: MAST_X - 7, y: -8, width: 14, height: 16, rx: 3 });
@@ -263,14 +263,22 @@ function placeClaw(C, x, base, grip) {
 function buildSide(prefix, mode) {
   const defs = el('defs', {}, [
     el('radialGradient', { id: `${prefix}-glow` }, [
-      el('stop', { offset: '0%', 'stop-color': '#fff2a8', 'stop-opacity': '.95' }),
-      el('stop', { offset: '55%', 'stop-color': '#ffd24d', 'stop-opacity': '.35' }),
-      el('stop', { offset: '100%', 'stop-color': '#ffd24d', 'stop-opacity': '0' }),
+      el('stop', { offset: '0%', 'stop-color': '#ffd9a8', 'stop-opacity': '.9' }),
+      el('stop', { offset: '55%', 'stop-color': '#ff8a1c', 'stop-opacity': '.32' }),
+      el('stop', { offset: '100%', 'stop-color': '#ff8a1c', 'stop-opacity': '0' }),
     ]),
-    el('linearGradient', { id: `${prefix}-gold`, x1: 0, y1: 0, x2: 0, y2: 1 }, [
-      el('stop', { offset: '0%', 'stop-color': '#fff1b5' }),
-      el('stop', { offset: '55%', 'stop-color': '#e2a93b' }),
-      el('stop', { offset: '100%', 'stop-color': '#8a5a16' }),
+    // Orange soda can (Orangina style): orange body, silver rims, light label band.
+    el('linearGradient', { id: `${prefix}-can`, x1: 0, y1: 0, x2: 1, y2: 0 }, [
+      el('stop', { offset: '0%', 'stop-color': '#c84f00' }),
+      el('stop', { offset: '30%', 'stop-color': '#ff8a1c' }),
+      el('stop', { offset: '48%', 'stop-color': '#ffc27a' }),
+      el('stop', { offset: '70%', 'stop-color': '#ff7a00' }),
+      el('stop', { offset: '100%', 'stop-color': '#b04400' }),
+    ]),
+    el('linearGradient', { id: `${prefix}-alu`, x1: 0, y1: 0, x2: 1, y2: 0 }, [
+      el('stop', { offset: '0%', 'stop-color': '#8c939c' }),
+      el('stop', { offset: '45%', 'stop-color': '#f4f6f8' }),
+      el('stop', { offset: '100%', 'stop-color': '#7d848d' }),
     ]),
   ]);
   const top = 30;
@@ -301,10 +309,18 @@ function buildSide(prefix, mode) {
 
   const grail = el('g', { class: 'grail' }, [
     el('circle', { class: 'glow', cx: 0, cy: -22, r: 42, fill: `url(#${prefix}-glow)` }),
-    el('path', { class: 'goblet', d: 'M-15,-42 H15 C15,-24 7,-18 0,-18 C-7,-18 -15,-24 -15,-42 Z', fill: `url(#${prefix}-gold)` }),
-    el('rect', { class: 'goblet', x: -17, y: -45, width: 34, height: 4, rx: 2, fill: `url(#${prefix}-gold)` }),
-    el('rect', { class: 'goblet', x: -3, y: -18, width: 6, height: 14, fill: `url(#${prefix}-gold)` }),
-    el('rect', { class: 'goblet', x: -10, y: -4, width: 20, height: 4, rx: 2, fill: `url(#${prefix}-gold)` }),
+    // can body 30 x 46, base at y = 0
+    el('path', { class: 'goblet', d: 'M-13,-46 H13 L15,-42 V-4 L13,0 H-13 L-15,-4 V-42 Z', fill: `url(#${prefix}-can)` }),
+    el('rect', { class: 'goblet', x: -13, y: -48, width: 26, height: 4, rx: 2, fill: `url(#${prefix}-alu)` }),
+    el('rect', { class: 'goblet', x: -13, y: -2, width: 26, height: 3, rx: 1.5, fill: `url(#${prefix}-alu)` }),
+    el('rect', { class: 'goblet', x: -3, y: -50.5, width: 9, height: 3, rx: 1.5, fill: '#c9ced4' }),
+    el('rect', { class: 'goblet', x: -15, y: -31, width: 30, height: 14, fill: '#fff4e6', opacity: '.92' }),
+    el('circle', { class: 'goblet', cx: 0, cy: -24, r: 5.5, fill: '#ff8a1c', stroke: '#ffd08a', 'stroke-width': 1.4 }),
+    el('path', { class: 'goblet', d: 'M0,-29.5 V-18.5 M-4.8,-26.8 L4.8,-21.2 M-4.8,-21.2 L4.8,-26.8', stroke: '#ffd08a', 'stroke-width': 0.9 }),
+    el('circle', { class: 'goblet', cx: -8, cy: -38, r: 1.6, fill: '#ffe2bf', opacity: '.8' }),
+    el('circle', { class: 'goblet', cx: -5, cy: -34.5, r: 1.1, fill: '#ffe2bf', opacity: '.7' }),
+    el('circle', { class: 'goblet', cx: 8, cy: -11, r: 1.4, fill: '#ffe2bf', opacity: '.7' }),
+    el('circle', { class: 'goblet', cx: 5.5, cy: -8, r: 1, fill: '#ffe2bf', opacity: '.6' }),
   ]);
   const claw = buildClaw();
 
