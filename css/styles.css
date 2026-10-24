@@ -3,46 +3,44 @@
    scoped under .page-<id>. */
 
 :root {
-  --bg: #f6f3ec;
-  --surface: #ffffff;
-  --surface-2: #efe9dc;
-  --text: #1d1b16;
-  --muted: #6b6457;
-  --line: #ddd4c2;
-  --accent: #b5462a;        /* castle red */
-  --accent-2: #2f6b4f;      /* field green */
-  --ok: #2e7d4f;
-  --no: #c0392b;
-  --warn: #c88a12;
+  /* INSAT Aerobotix brand: deep night sky, white logo, electric cyan accent. */
+  color-scheme: dark;
+  --bg: #050914;
+  --bg-glow: #0c1a3a;
+  --surface: #0b1222;
+  --surface-2: #131d33;
+  --text: #e9eefb;
+  --muted: #8e9bb8;
+  --line: #1e2a44;
+  --accent: #2fc7ff;        /* Aerobotix cyan */
+  --accent-2: #7b61ff;      /* violet trail */
+  --on-accent: #031220;
+  --ok: #22c55e;
+  --no: #f43f5e;
+  --warn: #f5a524;
   --team-yellow: #f7b500;   /* RAL 1023 */
-  --team-blue: #005b8c;     /* RAL 5017 */
-  --neutral: #b5b0a1;       /* RAL 7032 */
+  --team-blue: #0a6fa8;     /* RAL 5017, lifted a touch for the dark theme */
+  --neutral: #8f8b80;       /* RAL 7032 */
   --stone: #d9a86c;
   --stone-edge: #a8763d;
-  --field-green: #4c8a3f;
+  --field-green: #3f7d36;
   --field-moat: #3c76c9;
-  --field-court-alpha: 0.28;
+  --field-court-alpha: 0.30;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.06);
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.45);
+  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent);
   --font: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --font-title: 'Cinzel', Georgia, serif;
+  --font-title: 'Exo 2', 'Inter', system-ui, sans-serif;
   --ease: cubic-bezier(.2,.8,.2,1);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15140f; --surface: #1f1d17; --surface-2: #2a271f; --text: #f1ece0; --muted: #a59d8c;
-    --line: #3a362c; --accent: #e0714f; --accent-2: #5fae86; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.3);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #15140f; --surface: #1f1d17; --surface-2: #2a271f; --text: #f1ece0; --muted: #a59d8c;
-  --line: #3a362c; --accent: #e0714f; --accent-2: #5fae86; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.3);
-}
+/* Single brand theme: the white logo needs a dark page, so light and dark use the same tokens. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--text); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-title); letter-spacing: .01em; line-height: 1.2; margin: 0 0 .5em; }
+body { background: radial-gradient(1200px 600px at 85% -10%, var(--bg-glow), transparent 60%), radial-gradient(900px 500px at -10% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%), var(--bg); background-attachment: fixed; min-height: 100vh; color: var(--text); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 700; letter-spacing: .01em; line-height: 1.2; margin: 0 0 .5em; }
 h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 h3 { font-size: 1.1rem; }
@@ -52,13 +50,17 @@ button { font: inherit; }
 
 /* ---------- Shell ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-family: var(--font-title); font-size: 1.05rem; white-space: nowrap; }
-.brand-mark { color: var(--accent); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--font-title); font-size: 1.05rem; white-space: nowrap; }
+.brand-logo { height: 34px; width: auto; display: block; }
+.brand-sep { width: 1px; height: 26px; background: var(--line); }
+.brand-text { font-size: .95rem; letter-spacing: .04em; }
+.brand-text b { color: var(--accent); font-weight: 700; }
+@media (max-width: 480px) { .brand-sep, .brand-text { display: none; } }
 .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .nav a { padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: .92rem; }
 .nav a:hover { background: var(--surface-2); color: var(--text); }
 .nav a:focus-visible, .nav-toggle:focus-visible, .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
-.nav a.active { background: var(--text); color: var(--bg); }
+.nav a.active { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
 .nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 4px 10px; font-size: 1.2rem; }
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
@@ -100,7 +102,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
 .rule.warn::before { content: '!'; background: var(--warn); }
 
 /* Points */
-.pts { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.pts { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .85rem; white-space: nowrap; }
 .pts.neutral { background: var(--surface-2); color: var(--text); }
 .score-big { font-family: var(--font-title); font-size: 3rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .score-big.bump { animation: bump .45s var(--ease); }
@@ -119,7 +121,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
 .btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 500; transition: transform .1s, background .2s; }
 .btn:hover { background: var(--surface-2); }
 .btn:active { transform: scale(.97); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent-2))); border-color: transparent; color: var(--on-accent); font-weight: 600; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 30%, transparent); }
+.btn.primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent-2))); }
 .btn.small { padding: 4px 10px; font-size: .85rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -166,3 +169,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
+/* ---------- Aerobotix finish ---------- */
+.card { background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, var(--accent) 8%), var(--surface)); }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.hero .eyebrow { color: var(--accent); }
+h1 { background: linear-gradient(90deg, #ffffff 0%, #cfe9ff 55%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section > h2::after { content: ''; display: block; width: 48px; height: 3px; margin-top: 8px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.story { border-left-color: var(--accent-2); }
+.score-big { text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent); }
+.field-wrap { background: var(--surface); }
+.footer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-logo { height: 40px; width: auto; opacity: .9; }
+.footer p { margin: 0; flex: 1 1 280px; }
