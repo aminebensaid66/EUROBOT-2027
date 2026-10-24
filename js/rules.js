@@ -133,9 +133,9 @@ export function ballPoints(n) {
 }
 
 export const PRESETS = [
-  { id: 'max-castle', name: 'Max castle + return', note: 'Two-trip build plan', state: { towers: 4, walls: 4, gate: true, robot: 'full' } },
+  { id: 'max-castle', name: 'Full castle + return', note: 'Two-trip build plan', state: { towers: 4, walls: 4, gate: true, robot: 'full' } },
   { id: 'castle-grail', name: 'Castle + Grail on robot', state: { towers: 4, walls: 4, gate: true, robot: 'full', grailInCastle: true, grailLevel: 4 } },
-  { id: 'theoretical-max', name: 'Theoretical maximum', state: { towers: 4, walls: 4, gate: true, robot: 'full', grailInCastle: true, grailLevel: 4, moats: 3, pamiAttack: true, balls: 3 } },
+  { id: 'theoretical-max', name: 'Every action in full', state: { towers: 4, walls: 4, gate: true, robot: 'full', grailInCastle: true, grailLevel: 4, moats: 3, pamiAttack: true, balls: 3 } },
   { id: 'towers-only', name: 'Simple: towers only', state: { towers: 4, robot: 'full' } },
   { id: 'assault-only', name: 'Assault only', state: { moats: 3, pamiAttack: true, balls: 3, robot: 'full' } },
 ];

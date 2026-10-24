@@ -64,14 +64,14 @@ const ITEMS = [
   },
   {
     tags: ['scoring', 'castle'],
-    title: `Is ${MAX.total} really the maximum?`,
+    title: `Is there a points ceiling?`,
     ref: 'D.4, E.1.c',
     fr: ['Elles sont au nombre de 30, et sont placées dans les carrières de pierre.', '1 point par pierre disposée dans une zone de construction.'],
     rules: [
       `There are ${LIMITS.stonesTotal} stones in total, in ${LIMITS.quarries} quarries of ${LIMITS.stonesPerQuarry}, shared by both teams.`,
       `Each stone placed in a build zone scores ${POINTS.stoneInBuildZone} point. The rules set no cap.`,
     ],
-    reading: `${MAX.total} is a full castle (${MAX_STONES} stones, ${MAX.castle} pts) plus the Grail at level ${LIMITS.grailMaxLevel} (${MAX.grail}), a full return (${MAX.return}) and every assault point (${MAX.assault}). Extra stones in build zones would add ${POINTS.stoneInBuildZone} each, but whether a stone stacked on a finished tower or wall keeps that construction valid is not written. Ask the referees before you plan on it. The match simulator lets you add such stones as "loose stones".`,
+    reading: `No fixed ceiling. ${MAX.total} is just a full castle (${MAX_STONES} stones, ${MAX.castle} pts) plus the Grail at level ${LIMITS.grailMaxLevel} (${MAX.grail}), a full return (${MAX.return}) and every assault point (${MAX.assault}). Extra stones in build zones would add ${POINTS.stoneInBuildZone} each, but whether a stone stacked on a finished tower or wall keeps that construction valid is not written. Ask the referees before you plan on it. The match simulator lets you add such stones as "loose stones".`,
   },
   {
     tags: ['grail'],
@@ -229,7 +229,7 @@ const TABLE = [
 
 function renderTable() {
   const body = TABLE.map(g => {
-    const head = `<tr class="grp"><th>${esc(g.group)}</th><th class="grp-max">${g.max != null ? `Max ${g.max}` : ''}</th></tr>`;
+    const head = `<tr class="grp"><th>${esc(g.group)}</th><th class="grp-max">${g.max != null ? `In full: ${g.max}` : ''}</th></tr>`;
     const rows = g.rows.map(([label, pts, note]) =>
       `<tr><td>${esc(label)}<span class="sub">${esc(note)}</span></td><td class="pts-cell">${esc(pts)}</td></tr>`
     ).join('');
@@ -239,7 +239,7 @@ function renderTable() {
     <table class="table-points faq-points">
       <thead><tr><th>What counts</th><th class="pts-head">Points</th></tr></thead>
       <tbody>${body}</tbody>
-      <tfoot><tr><td>Maximum per team</td><td class="pts-cell">${MAX.total}</td></tr></tfoot>
+      
     </table>`;
 }
 
@@ -391,7 +391,7 @@ export function render(root) {
     <section class="section" aria-labelledby="faq-table-title">
       <h2 id="faq-table-title">Full points table</h2>
       <div class="faq-points-wrap">${renderTable()}</div>
-      <p class="faq-note">Maximum per team: ${MAX.total}, with the ${MAX_STONES} stones of a full castle. See entry 4 about extra stones.</p>
+      <p class="faq-note">There is no score ceiling: extra stones in build zones still score, and the general rules may add points. See "Is there a points ceiling?".</p>
     </section>
 
     <section class="section" aria-labelledby="faq-links-title">

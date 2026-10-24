@@ -520,7 +520,7 @@ function staticHTML() {
     <div class="hero">
       <div class="eyebrow">Full match</div>
       <h1>Match simulator</h1>
-      <p class="lead">Set what each team has on the table at the end of a ${MATCH.durationS} s match (match length from the general rules). With a full castle, one team can reach ${MAX_TOTAL} points.</p>
+      <p class="lead">Set what each team has on the table at the end of a ${MATCH.durationS} s match (match length from the general rules).</p>
     </div>
     <p class="story">The horn sounds. Two kingdoms build, raise the Grail and bring their robots home. In the last ${MATCH.durationS - MATCH.attackPhaseStartS} seconds, they attack.</p>
 

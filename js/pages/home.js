@@ -170,7 +170,7 @@ function template() {
     <h1>Eurobot 2027: Camelot</h1>
     <p class="lead">Build the castle, raise the Grail, come home, attack. Four actions, ${MATCH.durationS} s matches*, every point explained with animations and simulators.</p>
     <div class="hero-pills">
-      <span class="pts">Up to ${MAX_TOTAL} pts per team</span>
+      <span class="pts">4 actions, every point explained</span>
       <span class="badge">${MATCH.durationS} s match*</span>
       <span class="badge">${TABLE.w} × ${TABLE.h} mm table</span>
     </div>
@@ -180,13 +180,13 @@ function template() {
     </div>
     <p class="src-note">* The match length comes from the general rules (Réglementation générale), not from the Camelot rules document.</p>
   </div>
-  <div class="card split-card" aria-label="Maximum points per team by action">
-    <div class="split-top"><span class="k">Max per team</span><span class="score-big">${MAX_TOTAL}</span></div>
+  <div class="card split-card" aria-label="Points for each action done in full">
+    <div class="split-top"><span class="k">Points on the table</span></div>
     <div class="split-bar" aria-hidden="true">${ACTIONS.map(a => `<span style="--c:${a.color};flex:${MAX[a.id]}"></span>`).join('')}</div>
     <ul class="split-list">
       ${ACTIONS.map(a => `<li><a href="#/${a.page}" style="--c:${a.color}"><i></i><span>${a.code} · ${a.title}</span><b>${MAX[a.id]}</b></a></li>`).join('')}
     </ul>
-    <p class="split-foot">Counted with the ${LIMITS.towerZones} towers, ${LIMITS.wallZones - LIMITS.gatesMax} walls and 1 gate of a full castle.</p>
+    <p class="split-foot">Each action done in full. There is no score ceiling: extra stones and anything the general rules add can push a team higher.</p>
   </div>
 </div>
 <p class="story">Four quests, one table and one hundred seconds to prove whose realm is the true one.</p>
@@ -234,7 +234,7 @@ function template() {
       <span class="code"><i></i>Action ${a.code}</span>
       <h3>${a.title}</h3>
       <p>${a.text}</p>
-      <div class="foot"><span class="pts">Max ${MAX[a.id]} pts</span><span>Open page →</span></div>
+      <div class="foot"><span class="pts">Full: ${MAX[a.id]} pts</span><span>Open page →</span></div>
     </a>`).join('')}
   </div>
 </section>
@@ -270,7 +270,7 @@ function template() {
     <div class="card stat"><b class="n">${LIMITS.stonesTotal}</b><span class="l">stones, shared by both teams</span></div>
     <div class="card stat"><b class="n">${LIMITS.quarries}</b><span class="l">quarries of ${LIMITS.stonesPerQuarry} stones</span></div>
     <div class="card stat"><b class="n">${LIMITS.ballsPerTeam}</b><span class="l">balls per team</span></div>
-    <div class="card stat"><b class="n">${MAX_TOTAL}</b><span class="l">max points per team, full castle</span></div>
+    <div class="card stat"><b class="n">${LIMITS.towerZones + LIMITS.wallZones}</b><span class="l">build zones per castle</span></div>
   </div>
 </section>
 `;

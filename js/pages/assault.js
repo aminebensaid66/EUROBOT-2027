@@ -361,7 +361,7 @@ function template() {
   <div class="hero">
     <div class="eyebrow">Action E.4</div>
     <h1>Assault</h1>
-    <p class="lead">Attack the enemy castle in the last ${ATTACK_LEN} seconds of the match: up to ${MAX_ASSAULT} points.</p>
+    <p class="lead">Attack the enemy castle in the last ${ATTACK_LEN} seconds of the match: ${MAX_ASSAULT} points for a full assault.</p>
   </div>
   <p class="story">At second ${ATTACK_START} the gates open. The knights ride out of their stables to the enemy moats, while the catapult hurls foam balls over the ramparts. Nothing nastier than an adult rabbit, of course.</p>
 
@@ -411,7 +411,7 @@ function template() {
         <thead><tr><th>Scoring (at the end of the match)</th><th>Points</th></tr></thead>
         <tbody>
           ${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
-          <tr><td><b>Maximum</b> (${LIMITS.moatsPerCastle} moats + attack + ${POINTS.ballBonusThreshold} balls)</td><td><b>${MAX_ASSAULT}</b></td></tr>
+          <tr><td><b>Action done in full</b> (${LIMITS.moatsPerCastle} moats + attack + ${POINTS.ballBonusThreshold} balls)</td><td><b>${MAX_ASSAULT}</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -425,7 +425,7 @@ function template() {
       <div class="card sim-panel">
         <div class="score-panel">
           <div class="score-big" data-score>0</div>
-          <div class="score-note">assault points, max ${MAX_ASSAULT}</div>
+          <div class="score-note">assault points, out of ${MAX_ASSAULT} for this action</div>
         </div>
         <div data-warn></div>
         <ul class="breakdown" data-breakdown></ul>
@@ -462,7 +462,7 @@ function template() {
         </div>
 
         <div class="btn-row sim-actions">
-          <button class="btn primary" type="button" data-sim="preset">Load max assault (${MAX_ASSAULT})</button>
+          <button class="btn primary" type="button" data-sim="preset">Load a full assault (${MAX_ASSAULT})</button>
           <button class="btn" type="button" data-sim="reset">Reset</button>
         </div>
       </div>

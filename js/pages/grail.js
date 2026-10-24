@@ -149,7 +149,7 @@ const HTML = `
 <header class="hero">
   <div class="eyebrow">Action E.2</div>
   <h1>The Grail</h1>
-  <p class="lead">Put the Grail in your castle and raise it level by level. Up to ${MAX_GRAIL} points.</p>
+  <p class="lead">Put the Grail in your castle and raise it level by level. ${MAX_GRAIL} points at the top level.</p>
 </header>
 <p class="story">Only a worthy knight can lift the Grail from the throne room floor.<br>Level by level, the sacred cup climbs toward the sky.</p>
 
@@ -183,7 +183,7 @@ const HTML = `
       <tbody>
         <tr><td>Grail in the castle</td><td>${POINTS.grailInCastle}</td></tr>
         ${GRAIL_LEVELS.slice(1).map(g => `<tr><td>Level ${g.level}: ${g.label}</td><td>${POINTS.grailPerLevel}</td></tr>`).join('')}
-        <tr><td><b>Maximum</b></td><td><b>${MAX_GRAIL}</b></td></tr>
+        <tr><td><b>Action done in full</b></td><td><b>${MAX_GRAIL}</b></td></tr>
       </tbody>
     </table>
   </div>
@@ -197,7 +197,7 @@ const HTML = `
     <div class="card sim-panel">
       <div class="score-row">
         <div class="score-big" data-score>0</div>
-        <div><div class="score-label">Grail points</div><span class="pts neutral">max ${MAX_GRAIL}</span></div>
+        <div><div class="score-label">Grail points</div><span class="pts neutral">out of ${MAX_GRAIL}</span></div>
       </div>
       <div class="control">
         <label>Grail level</label>

@@ -83,7 +83,7 @@ function template() {
 <div class="hero">
   <span class="eyebrow">Action E.1</span>
   <h1>Build Camelot</h1>
-  <p class="lead">Raise towers, walls and one gate in your castle. Up to ${MAX_RESULT.total} points from ${MAX_STONES} stones.</p>
+  <p class="lead">Raise towers, walls and one gate in your castle. A full castle uses ${MAX_STONES} stones and is worth ${MAX_RESULT.total} points.</p>
 </div>
 <p class="story">The masons of Camelot have one night and a cart of stone. Every stone must find its place before dawn.</p>
 
@@ -142,7 +142,7 @@ function template() {
         <tr><td>Tower (1 standing stone)</td><td>+${POINTS.tower}</td></tr>
         <tr><td>Gate (2 standing + 1 flat, one per castle)</td><td>+${POINTS.gate}</td></tr>
         <tr><td>Non fair-play stealing (penalty, at least)</td><td>−${POINTS.fairPlayPenaltyMin}</td></tr>
-        <tr><td><b>Max castle: ${MAX_CASTLE.towers} towers, ${MAX_CASTLE.walls} walls, 1 gate (${MAX_STONES} stones)</b></td><td>${MAX_RESULT.total}</td></tr>
+        <tr><td><b>Full castle: ${MAX_CASTLE.towers} towers, ${MAX_CASTLE.walls} walls, 1 gate (${MAX_STONES} stones)</b></td><td>${MAX_RESULT.total}</td></tr>
       </tbody>
     </table>
   </div>
@@ -160,11 +160,11 @@ function template() {
           <div id="cs-score" class="score-big" aria-live="polite">0</div>
         </div>
       </div>
-      <p class="used">Stones used: <b id="cs-used">0</b> / ${LIMITS.stonesTotal} <span>(one castle maxes at ${MAX_STONES})</span></p>
+      <p class="used">Stones used: <b id="cs-used">0</b> / ${LIMITS.stonesTotal} <span>(a full castle uses ${MAX_STONES})</span></p>
       <div class="meter" aria-hidden="true"><span id="cs-meter"></span></div>
       <div class="btn-row">
         <button class="btn" id="cs-reset" type="button">Reset</button>
-        <button class="btn primary" id="cs-max" type="button">Build the max castle (${MAX_RESULT.total})</button>
+        <button class="btn primary" id="cs-max" type="button">Build a full castle (${MAX_RESULT.total})</button>
       </div>
       <ul class="breakdown" id="cs-breakdown"></ul>
       <div id="cs-warn"></div>

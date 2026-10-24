@@ -113,7 +113,7 @@ const HTML = `
 <header class="hero">
   <div class="eyebrow">Action E.3</div>
   <h1>Return of the King</h1>
-  <p class="lead">Bring your main robot back into the throne room at the end of the match. Up to ${MAX_RETURN} points.</p>
+  <p class="lead">Bring your main robot back into the throne room at the end of the match. ${MAX_RETURN} points when fully parked.</p>
 </header>
 <p class="story">The King must come home before the battle ends.<br>The knight rides back through the gate and takes his throne.</p>
 
@@ -151,7 +151,7 @@ const HTML = `
         <tr><td>Outside the throne room</td><td>0</td></tr>
         <tr><td>Partly in the throne room</td><td>${POINTS.returnPartial}</td></tr>
         <tr><td>Fully in the throne room</td><td>${POINTS.returnFull}</td></tr>
-        <tr><td><b>Maximum</b></td><td><b>${MAX_RETURN}</b></td></tr>
+        <tr><td><b>Action done in full</b></td><td><b>${MAX_RETURN}</b></td></tr>
       </tbody>
     </table>
   </div>
@@ -168,7 +168,7 @@ const HTML = `
     <div class="card sim-panel">
       <div class="score-row">
         <div class="score-big" data-score>0</div>
-        <div><div class="score-label">Return points</div><span class="pts neutral">max ${MAX_RETURN}</span></div>
+        <div><div class="score-label">Return points</div><span class="pts neutral">out of ${MAX_RETURN}</span></div>
       </div>
       <div class="control">
         <label for="return-size">Robot size: <output data-size-out>${SIZE.def} mm</output></label>
