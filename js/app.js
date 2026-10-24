@@ -10,6 +10,7 @@ export const PAGES = [
   { id: 'grail', label: 'The Grail' },
   { id: 'return', label: 'Return of the King' },
   { id: 'assault', label: 'Assault' },
+  { id: 'match', label: 'Match simulator' },
 ];
 
 const main = document.getElementById('app');
