@@ -11,6 +11,7 @@ export const PAGES = [
   { id: 'return', label: 'Return of the King' },
   { id: 'assault', label: 'Assault' },
   { id: 'match', label: 'Match simulator' },
+  { id: 'faq', label: 'Pitfalls & FAQ' },
 ];
 
 const main = document.getElementById('app');
