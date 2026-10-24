@@ -9,6 +9,7 @@ export const PAGES = [
   { id: 'castle', label: 'Build Camelot' },
   { id: 'grail', label: 'The Grail' },
   { id: 'return', label: 'Return of the King' },
+  { id: 'assault', label: 'Assault' },
 ];
 
 const main = document.getElementById('app');
