@@ -7,6 +7,7 @@ import { RULES_VERSION } from './rules.js';
 export const PAGES = [
   { id: 'home', label: 'The table' },
   { id: 'castle', label: 'Build Camelot' },
+  { id: 'grail', label: 'The Grail' },
 ];
 
 const main = document.getElementById('app');
