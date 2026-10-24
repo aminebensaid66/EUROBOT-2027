@@ -26,7 +26,10 @@ function buildNav() {
 async function route() {
   const id = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
   const page = PAGES.find(p => p.id === id) || PAGES[0];
-  for (const a of nav.querySelectorAll('a')) a.classList.toggle('active', a.dataset.id === page.id);
+  for (const a of nav.querySelectorAll('a')) {
+    a.classList.toggle('active', a.dataset.id === page.id);
+    if (a.dataset.id === page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
   if (current?.destroy) { try { current.destroy(); } catch (e) { console.error(e); } }
   main.innerHTML = '';
   const root = document.createElement('section');
@@ -41,10 +44,22 @@ async function route() {
     root.innerHTML = `<div class="card"><h2>${page.label}</h2><p>This page failed to load.</p></div>`;
   }
   window.scrollTo(0, 0);
-  document.body.classList.remove('nav-open');
+  setNav(false);
 }
 
-document.getElementById('nav-toggle').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+// Mobile menu: one toggle button, closed by a link tap, Escape or a tap outside.
+const toggleBtn = document.getElementById('nav-toggle');
+function setNav(open) {
+  document.body.classList.toggle('nav-open', open);
+  toggleBtn.setAttribute('aria-expanded', String(open));
+  toggleBtn.textContent = open ? '✕' : '☰';
+}
+toggleBtn.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); toggleBtn.focus(); } });
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('nav-open') && !e.target.closest('.topbar')) setNav(false);
+});
 buildNav();
 window.addEventListener('hashchange', route);
 route();
