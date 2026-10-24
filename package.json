@@ -1,0 +1,14 @@
+{
+  "name": "eurobot-2027-explained",
+  "version": "1.0.0",
+  "description": "The Eurobot 2027 Camelot rules explained with animations and point simulators.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
