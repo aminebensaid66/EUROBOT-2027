@@ -6,6 +6,7 @@ import { RULES_VERSION } from './rules.js';
 
 export const PAGES = [
   { id: 'home', label: 'The table' },
+  { id: 'castle', label: 'Build Camelot' },
 ];
 
 const main = document.getElementById('app');
