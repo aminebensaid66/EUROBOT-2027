@@ -8,6 +8,7 @@ export const PAGES = [
   { id: 'home', label: 'The table' },
   { id: 'castle', label: 'Build Camelot' },
   { id: 'grail', label: 'The Grail' },
+  { id: 'return', label: 'Return of the King' },
 ];
 
 const main = document.getElementById('app');
