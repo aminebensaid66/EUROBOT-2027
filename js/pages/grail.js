@@ -345,7 +345,7 @@ function buildSide(prefix, mode) {
   kids.push(...flat, standing, robot, grail, claw.g);
 
   const svg = el('svg', {
-    viewBox: `0 ${top} ${VB_W} ${300 - top}`, class: `side ${mode}`, role: 'img',
+    viewBox: `-14 ${top} ${VB_W + 14} ${300 - top}`, class: `side ${mode}`, role: 'img',
     'aria-label': mode === 'anim'
       ? 'Side view: a robot lifts the Grail and places it level by level, up to its own roof'
       : 'Side view of the castle with the Grail at the chosen level',
