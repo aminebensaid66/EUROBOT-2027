@@ -361,9 +361,8 @@ function template() {
   <div class="hero">
     <div class="eyebrow">Action E.4</div>
     <h1>Assault</h1>
-    <p class="lead">Attack the enemy castle in the last ${ATTACK_LEN} seconds of the match: ${MAX_ASSAULT} points for a full assault.</p>
+    <p class="lead">From second ${ATTACK_START}, your PAMIs go for the enemy moats and your balls for their courtyard. That’s ${MAX_ASSAULT} points if everything lands.</p>
   </div>
-  <p class="story">At second ${ATTACK_START} the gates open. The knights ride out of their stables to the enemy moats, while the catapult hurls foam balls over the ramparts. Nothing nastier than an adult rabbit, of course.</p>
 
   <section class="section">
     <h2>Watch the attack</h2>
@@ -401,6 +400,17 @@ function template() {
       <div class="card"><h3>Counts</h3>${ok.map(t => `<div class="rule ok"><span>${t}</span></div>`).join('')}</div>
       <div class="card"><h3>Does not count</h3>${no.map(t => `<div class="rule no"><span>${t}</span></div>`).join('')}</div>
       <div class="card"><h3>Watch out</h3>${watch.map(r => `<div class="rule ${r.cls}"><span>${r.text}</span></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Our advice</h2>
+    <div class="card advice">
+      <ul>
+      <li>${POINTS.ballBonusThreshold} balls in their courtyard is all you need. The rest score nothing, so throw one or two extra for safety and keep it at that.</li>
+      <li>Send your PAMIs to ${LIMITS.moatsPerCastle} different moats. Two in the same moat count once.</li>
+      <li>Make the PAMI start timer foolproof. One that leaves its stable before second ${ATTACK_START} is taken off the table.</li>
+      </ul>
     </div>
   </section>
 
@@ -467,7 +477,7 @@ function template() {
         </div>
       </div>
     </div>
-    <p class="sim-note">Positions are approximate. Balls are drawn at their real 45 mm. PAMIs are drawn as ${PAMI} mm squares, an indicative size only. The theme rules do not limit the number of PAMIs; this simulator simply shows up to ${PAMI_SHOWN_MAX}.</p>
+    <p class="sim-note">Balls are drawn at their real 45 mm; PAMIs as ${PAMI} mm squares. The rules don’t limit the number of PAMIs, the simulator just stops at ${PAMI_SHOWN_MAX}.</p>
   </section>`;
 }
 

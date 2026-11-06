@@ -351,9 +351,8 @@ export function render(root) {
     <div class="hero">
       <span class="eyebrow">Read this before you build</span>
       <h1>Pitfalls &amp; FAQ</h1>
-      <p class="lead">The mistakes that cost teams points, and the rules that are easy to misread. Each entry shows what the rules say and how we read it.</p>
+      <p class="lead">The lines people misread, and the ones the rulebook leaves open. Each entry quotes the French text, then gives our reading. When it matters for your strategy, ask the referees.</p>
     </div>
-    <p class="story">Many a fine castle has fallen to one misread line in the rulebook.</p>
 
     <div class="card faq-lead-note">
       <div class="rule warn">Our readings are not official rulings. Only the official rules v1.0 and the referees' FAQ are authoritative. When in doubt, ask the referees.</div>

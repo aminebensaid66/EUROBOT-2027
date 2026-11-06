@@ -83,9 +83,8 @@ function template() {
 <div class="hero">
   <span class="eyebrow">Action E.1</span>
   <h1>Build Camelot</h1>
-  <p class="lead">Raise towers, walls and one gate in your castle. A full castle uses ${MAX_STONES} stones and is worth ${MAX_RESULT.total} points.</p>
+  <p class="lead">Take stones from the quarries and stack them on your ramparts. Every stone in a build zone is worth ${POINTS.stoneInBuildZone} point, and each finished wall, tower or gate adds a bonus. A complete castle is ${MAX_STONES} stones and ${MAX_RESULT.total} points.</p>
 </div>
-<p class="story">The masons of Camelot have one night and a cart of stone. Every stone must find its place before dawn.</p>
 
 <section class="section">
   <h2>Watch it build</h2>
@@ -132,6 +131,17 @@ function template() {
 </section>
 
 <section class="section">
+  <h2>Our advice</h2>
+  <div class="card advice">
+    <ul>
+    <li>Count points per stone. The gate gives ${POINTS.gate + 3} for 3 stones, a tower ${POINTS.tower + 1} for 1, a wall only ${POINTS.wall + 3} for 3. Towers and the gate pay best; walls come last.</li>
+    <li>There are ${LIMITS.stonesTotal} stones for both teams and a full castle needs ${MAX_STONES}. Both teams can’t finish, so plan which quarries you take first.</li>
+    <li>Standing a 320 mm box on its end is the hard move for towers and the gate. Build and test that mechanism first.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <h2>Points</h2>
   <div class="card table-wrap">
     <table class="table-points">
@@ -150,7 +160,7 @@ function template() {
 
 <section class="section">
   <h2>Build your castle</h2>
-  <p class="hint">Click a wall zone to cycle: empty, 1 flat, 2 flat, wall (3 flat), gate (2 standing + 1 flat), empty. Click a tower zone to cycle: empty, tower. Keyboard: Tab to a zone, then Enter or Space.</p>
+  <p class="hint">Click a wall zone to add stones (1 flat, 2 flat, wall, gate, then empty again). Click a tower zone to place or remove a tower.</p>
   <div class="split">
     <div class="field-wrap sim-field"><div id="cs-sim-host"></div></div>
     <div class="card sim-panel">

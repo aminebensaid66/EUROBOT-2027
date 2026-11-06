@@ -149,9 +149,8 @@ const HTML = `
 <header class="hero">
   <div class="eyebrow">Action E.2</div>
   <h1>The Grail</h1>
-  <p class="lead">Put the Grail in your castle and raise it level by level. ${MAX_GRAIL} points at the top level.</p>
+  <p class="lead">Your Grail starts in the throne room. Leave it in the castle and it’s already worth ${POINTS.grailInCastle}. Lift it onto stones or onto your robot and each level adds ${POINTS.grailPerLevel}, up to ${MAX_GRAIL}.</p>
 </header>
-<p class="story">Only a worthy knight can lift the Grail from the throne room floor.<br>Level by level, the sacred orange can climbs toward the sky.</p>
 
 <section class="section">
   <h2>Raising the Grail</h2>
@@ -176,6 +175,17 @@ const HTML = `
 </section>
 
 <section class="section">
+  <h2>Our advice</h2>
+  <div class="card advice">
+    <ul>
+    <li>Level 4 is ${4 * POINTS.grailPerLevel} points without using a single stone. If your robot ends in the throne room anyway, putting the Grail on its roof is the best deal on this page.</li>
+    <li>Not ready to lift it? Don’t touch it. A Grail left where it started still gives ${POINTS.grailInCastle}.</li>
+    <li>Open the gripper before the end and check nothing on the roof still holds the Grail. A held Grail scores 0.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <h2>Points</h2>
   <div class="card">
     <table class="table-points">
@@ -191,7 +201,7 @@ const HTML = `
 
 <section class="section">
   <h2>Simulator</h2>
-  <p class="hint">Pick a level, then try the two traps: a Grail outside the castle, and a Grail still held at the end.</p>
+  <p class="hint">Pick a level, then try the two ways to lose everything: a Grail outside the castle, or still held at the end.</p>
   <div class="split">
     <div class="card sim-card"><div class="stage" data-sim-stage></div></div>
     <div class="card sim-panel">

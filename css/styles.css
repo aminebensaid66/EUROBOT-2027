@@ -181,3 +181,9 @@ h1 { background: linear-gradient(90deg, #ffffff 0%, #cfe9ff 55%, var(--accent) 1
 .footer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .footer-logo { height: 40px; width: auto; opacity: .9; }
 .footer p { margin: 0; flex: 1 1 280px; }
+
+/* Advice card on action pages */
+.advice { border-left: 3px solid var(--accent); }
+.advice ul { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
+.advice li { line-height: 1.5; }
+.advice li::marker { color: var(--accent); }
