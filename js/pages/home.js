@@ -166,19 +166,17 @@ function template() {
 
 <div class="home-hero">
   <div class="hero">
-    <span class="eyebrow">Eurobot 2027 · rules explained</span>
+    <span class="eyebrow">Eurobot 2027 · by INSAT Aerobotix</span>
     <h1>Eurobot 2027: Camelot</h1>
-    <p class="lead">Build the castle, raise the Grail, come home, attack. Four actions, ${MATCH.durationS} s matches*, every point explained with animations and simulators.</p>
+    <p class="lead">We went through Eurobot 2026, so we know the rulebook is the first thing to get right. Here is the 2027 one, action by action: what scores, what doesn’t, and a simulator to test your strategy before you build anything.</p>
     <div class="hero-pills">
-      <span class="pts">4 actions, every point explained</span>
-      <span class="badge">${MATCH.durationS} s match*</span>
+      <span class="badge">${MATCH.durationS} s match</span>
       <span class="badge">${TABLE.w} × ${TABLE.h} mm table</span>
     </div>
     <div class="hero-cta">
       <a class="btn primary" href="#/castle">Start with the castle →</a>
       <a class="btn" href="#/match">Simulate a match</a>
     </div>
-    <p class="src-note">* The match length comes from the general rules (Réglementation générale), not from the Camelot rules document.</p>
   </div>
   <div class="card split-card" aria-label="Points for each action done in full">
     <div class="split-top"><span class="k">Points on the table</span></div>
@@ -186,10 +184,9 @@ function template() {
     <ul class="split-list">
       ${ACTIONS.map(a => `<li><a href="#/${a.page}" style="--c:${a.color}"><i></i><span>${a.code} · ${a.title}</span><b>${MAX[a.id]}</b></a></li>`).join('')}
     </ul>
-    <p class="split-foot">Each action done in full. There is no score ceiling: extra stones and anything the general rules add can push a team higher.</p>
+    <p class="split-foot">Points for each action done completely. Not a ceiling: extra stones still score.</p>
   </div>
 </div>
-<p class="story">Four quests, one table and one hundred seconds to prove whose realm is the true one.</p>
 
 <section class="section">
   <h2>The table</h2>
@@ -200,11 +197,11 @@ function template() {
       </div>
       <div class="field-labels"><span class="badge yellow">Yellow castle</span><span class="badge blue">Blue castle</span></div>
       <div class="field-wrap" data-slot="field"></div>
-      <p class="field-hint">Hover or tap a zone to light up every zone of that type on both castles. Click a chip or a zone to keep it selected.</p>
+      <p class="field-hint">Tap a zone to see what it is and how it scores. Tap it again to clear.</p>
     </div>
     <aside class="card info" aria-live="polite">
       <div class="info-empty" data-ref="empty">
-        <p><strong>Hover or tap a zone.</strong> You will see what it is and how it scores here.</p>
+        <p><strong>Pick a zone on the table.</strong> Its size and rules show up here.</p>
         <p class="per-castle-h">Each castle has</p>
         <ul class="per-castle">
           ${PER_CASTLE.map(([t, n]) => `<li><button type="button" data-type="${t}"><i class="sw sw-${t}"></i>${ZONE_INFO[t].name}<b>${n}</b></button></li>`).join('')}
@@ -241,7 +238,6 @@ function template() {
 
 <section class="section">
   <h2>Match at a glance</h2>
-  <p class="src-note" style="margin:-4px 0 12px">The attack phase from second ${MATCH.attackPhaseStartS} is in the Camelot rules (E.4). The ${MATCH.durationS} s match length is from the general rules.</p>
   <div class="card tl-card">
     <div class="tl" role="img" aria-label="Match timeline: 0 to ${MATCH.attackPhaseStartS} seconds main match, ${MATCH.attackPhaseStartS} to ${MATCH.durationS} seconds attack phase.">
       <div class="tl-bar">

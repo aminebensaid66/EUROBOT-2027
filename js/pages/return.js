@@ -113,9 +113,8 @@ const HTML = `
 <header class="hero">
   <div class="eyebrow">Action E.3</div>
   <h1>Return of the King</h1>
-  <p class="lead">Bring your main robot back into the throne room at the end of the match. ${MAX_RETURN} points when fully parked.</p>
+  <p class="lead">When the match ends, your main robot should be parked in its throne room: ${POINTS.returnPartial} points if part of it is in, ${MAX_RETURN} if all of it is.</p>
 </header>
-<p class="story">The King must come home before the battle ends.<br>The knight rides back through the gate and takes his throne.</p>
 
 <section class="section">
   <h2>Driving home</h2>
@@ -143,6 +142,16 @@ const HTML = `
 </section>
 
 <section class="section">
+  <h2>Our advice</h2>
+  <div class="card advice">
+    <ul>
+    <li>These are the easiest ${MAX_RETURN} points of the match. Keep a time margin at the end so the robot comes home even if an action failed.</li>
+    <li>Your robot started fully inside the throne room, so it fits. Coming back is about positioning, not size.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <h2>Points</h2>
   <div class="card">
     <table class="table-points">
@@ -159,7 +168,7 @@ const HTML = `
 
 <section class="section">
   <h2>Simulator</h2>
-  <p class="hint">Drag the robot (mouse or finger) over the yellow throne room, or focus it and use the arrow keys (Shift for bigger steps). The score updates as you move.</p>
+  <p class="hint">Drag the robot over the throne room and watch the score. Arrow keys work too.</p>
   <div class="split">
     <div class="card sim-card">
       <div class="stage" data-sim-stage></div>
